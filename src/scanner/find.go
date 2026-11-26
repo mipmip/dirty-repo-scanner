@@ -14,20 +14,29 @@ import (
 )
 
 func skip(needle string, haystack []string) bool {
-	for _, f := range haystack {
-		//fmt.Println( f)
-		//FULL PATH COMPARISON
-		if f[0:1] == "/" {
-			if f == needle {
-				return true
-			}
+	base := filepath.Base(needle)
+	sep := string(filepath.Separator)
 
-			//PARTIAL PATH COMPARISON
-		} else {
-			if f == path.Base(needle) {
-				//fmt.Println( needle)
+	for _, f := range haystack {
+		if len(f) > 1 {
+			f = strings.TrimSuffix(f, sep)
+		}
+		if f == "" {
+			continue
+		}
+
+		if filepath.IsAbs(f) {
+			if f == needle || strings.HasPrefix(needle, f+sep) {
 				return true
 			}
+			if matched, _ := filepath.Match(f, needle); matched {
+				return true
+			}
+			continue
+		}
+
+		if matched, _ := filepath.Match(f, base); matched {
+			return true
 		}
 	}
 	return false

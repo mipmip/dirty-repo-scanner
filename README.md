@@ -20,6 +20,29 @@ Copy [config.yml](src/config.yml) to `~/.config/dirty-repo-scanner/config.yml` a
 
 The config path follows the XDG Base Directory Specification. If `$XDG_CONFIG_HOME` is set, the config is read from `$XDG_CONFIG_HOME/dirty-repo-scanner/config.yml`.
 
+### Excluding directories
+
+`scandirs.exclude` prunes directories during the walk, before any git status
+work:
+
+```yaml
+scandirs:
+  include:
+    - $HOME/gh.*
+  exclude:
+    - .chatcms-state*          # basename glob
+    - $HOME/gh.x/legacy        # absolute path and everything below it
+    - /home/pim/*/vendor       # absolute path glob
+```
+
+An entry starting with `/` is an absolute path: it excludes that directory and
+its whole subtree, and may contain simple globs. Any other entry is a glob
+matched against the directory basename. Exact names and paths keep working.
+`*` does not cross `/`, so `**` is not supported.
+
+Excluding a directory prunes everything below it, which also cuts scan time on
+large generated trees.
+
 ## Running
 
 ```bash

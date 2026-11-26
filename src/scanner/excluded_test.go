@@ -71,7 +71,7 @@ func TestFilterGitStatus(t *testing.T) {
 			name:  "excluded files are removed",
 			files: []string{"go.sum"},
 			status: git.Status{
-				"go.sum": &git.FileStatus{Staging: git.Modified},
+				"go.sum":  &git.FileStatus{Staging: git.Modified},
 				"main.go": &git.FileStatus{Staging: git.Modified},
 			},
 			wantPaths: []string{"main.go"},

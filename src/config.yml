@@ -7,11 +7,13 @@ scandirs:
     - $HOME/apps
     - $HOME/c*
 
-  # a list of specific directories to exclude from the scan this will have env
-  # vars expanded
+  # a list of directories to exclude from the scan. env vars are expanded.
   #
-  # when path does not start with '/' the baseName of the directory will be
-  # compared.
+  # an entry starting with '/' is an absolute path: it excludes that directory
+  # and everything below it, and may contain simple globs such as
+  # /home/user/*/vendor. any other entry is a glob matched against the
+  # directory basename, so ".chatcms-state*" prunes every generated state
+  # directory. '*' never crosses '/', so '**' is not supported.
   exclude:
     - $GOPATH/pkg
     - .terraform
